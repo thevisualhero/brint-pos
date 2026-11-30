@@ -7,6 +7,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Config\OSPOS;
+use App\Models\Appconfig;
 use App\Models\Item;
 use App\Models\Item_quantity;
 use App\Models\Inventory;
@@ -1874,6 +1875,88 @@ class ItemsControllerTest extends CIUnitTestCase
         $html = (string) $response->getBody();
         $this->assertStringContainsString('424242', $html);
         $this->assertStringNotContainsString('987654', $html);
+    }
+
+    private function setRequireSatKeys(bool $required): void
+    {
+        model(Appconfig::class)->save(['require_sat_keys' => $required ? '1' : '0']);
+        config(OSPOS::class)->update_settings();
+    }
+
+    private function postItemWithSatKeys(array $satKeys, bool $required): array
+    {
+        $this->setRequireSatKeys($required);
+
+        try {
+            $this->loginAsItemsEmployee($this->createItemsEmployee());
+            $response = $this->post('/items/save', array_merge($this->baseItemPostData(), $satKeys));
+        } finally {
+            $this->setRequireSatKeys(false);
+        }
+
+        $response->assertStatus(200);
+
+        return json_decode($response->getJSON(), true);
+    }
+
+    public function testPostSave_AcceptsMissingSatKeysWhenNotRequired(): void
+    {
+        $result = $this->postItemWithSatKeys([], false);
+
+        $this->assertTrue($result['success']);
+    }
+
+    public function testPostSave_RejectsMissingSatKeysWhenRequired(): void
+    {
+        $result = $this->postItemWithSatKeys([], true);
+
+        $this->assertFalse($result['success']);
+        $this->assertSame(lang('Items.sat_clave_prod_serv_invalid'), $result['message']);
+    }
+
+    public function testPostSave_RejectsGenericClaveProdServ(): void
+    {
+        $result = $this->postItemWithSatKeys([
+            'sat_clave_prod_serv' => '01010101',
+            'sat_clave_unidad'    => 'H87',
+            'sat_objeto_imp'      => '02',
+        ], true);
+
+        $this->assertFalse($result['success']);
+        $this->assertSame(lang('Items.sat_clave_prod_serv_invalid'), $result['message']);
+    }
+
+    public function testPostSave_AcceptsValidSatKeysAndPersistsThemNormalized(): void
+    {
+        $result = $this->postItemWithSatKeys([
+            'sat_clave_prod_serv' => ' 44103103 ',
+            'sat_clave_unidad'    => 'h87',
+            'sat_objeto_imp'      => '02',
+        ], true);
+
+        $this->assertTrue($result['success']);
+        $this->seeInDatabase('items', [
+            'item_id'             => $result['id'],
+            'sat_clave_prod_serv' => '44103103',
+            'sat_clave_unidad'    => 'H87',
+            'sat_objeto_imp'      => '02',
+        ]);
+    }
+
+    public function testGenerateImportItemsCsv_IncludesSatColumns(): void
+    {
+        $csv = generateImportItemsCsv(['Warehouse'], []);
+
+        $this->assertStringContainsString('HSN,"SAT ClaveProdServ","SAT ClaveUnidad","SAT ObjetoImp"', $csv);
+    }
+
+    public function testCsvImportHasRequiredItemHeaders_AcceptsFilesWithoutSatColumns(): void
+    {
+        $headerLine = substr(generateImportItemsCsv(['Warehouse'], []), 3);
+        $headers = array_diff(str_getcsv($headerLine, ',', '"', '\\'), ['SAT ClaveProdServ', 'SAT ClaveUnidad', 'SAT ObjetoImp']);
+        $row = array_fill_keys($headers, '');
+
+        $this->assertTrue(csvImportHasRequiredItemHeaders([$row], ['Warehouse'], []));
     }
 }
 

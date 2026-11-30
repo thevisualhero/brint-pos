@@ -298,6 +298,40 @@
             </div>
         <?php endif; ?>
 
+        <div class="form-group form-group-sm">
+            <?= form_label(lang('Items.sat_clave_prod_serv'), 'sat_clave_prod_serv', ['class' => 'control-label col-xs-3']) ?>
+            <div class="col-xs-4">
+                <?= form_input([
+                    'name'      => 'sat_clave_prod_serv',
+                    'id'        => 'sat_clave_prod_serv',
+                    'class'     => 'form-control input-sm',
+                    'maxlength' => 8,
+                    'inputmode' => 'numeric',
+                    'value'     => $sat_clave_prod_serv
+                ]) ?>
+            </div>
+        </div>
+
+        <div class="form-group form-group-sm">
+            <?= form_label(lang('Items.sat_clave_unidad'), 'sat_clave_unidad', ['class' => 'control-label col-xs-3']) ?>
+            <div class="col-xs-4">
+                <?= form_input([
+                    'name'      => 'sat_clave_unidad',
+                    'id'        => 'sat_clave_unidad',
+                    'class'     => 'form-control input-sm',
+                    'maxlength' => 3,
+                    'value'     => $sat_clave_unidad
+                ]) ?>
+            </div>
+        </div>
+
+        <div class="form-group form-group-sm">
+            <?= form_label(lang('Items.sat_objeto_imp'), 'sat_objeto_imp', ['class' => 'control-label col-xs-3']) ?>
+            <div class="col-xs-4">
+                <?= form_dropdown('sat_objeto_imp', $sat_objeto_imp_options, $sat_objeto_imp, ['class' => 'form-control input-sm', 'id' => 'sat_objeto_imp']) ?>
+            </div>
+        </div>
+
         <?php foreach ($stock_locations as $key => $location_detail) { ?>
             <div class="form-group form-group-sm">
                 <?= form_label(lang('Items.quantity') . ' ' . $location_detail['location_name'], "quantity_$key", ['class' => 'control-label col-xs-3 text-danger required']) ?>

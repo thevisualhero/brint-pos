@@ -25,6 +25,7 @@ class BrintSetupSeeder extends Seeder
         'tax_included'       => '1',
         'default_tax_1_name' => 'IVA',
         'default_tax_1_rate' => '16',
+        'require_sat_keys'   => '1',
     ];
     public const LOCATIONS = ['BRINT', 'DELI'];
 

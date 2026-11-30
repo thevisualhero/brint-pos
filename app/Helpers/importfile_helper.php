@@ -1,9 +1,13 @@
 <?php
 
+// Columns added after the original template. Files exported before they existed must still import.
+const OPTIONAL_ITEM_CSV_HEADERS = ['SAT ClaveProdServ', 'SAT ClaveUnidad', 'SAT ObjetoImp'];
+
 function generateImportItemsCsv(array $stockLocations, array $attributes): string
 {
     $csvHeaders = pack('CCC', 0xef, 0xbb, 0xbf);    // Encode the Byte-Order Mark (BOM) so that UTF-8 File headers display properly in Microsoft Excel
     $csvHeaders .= 'Id,Barcode,"Item Name",Category,"Supplier ID","Cost Price","Unit Price","Tax 1 Name","Tax 1 Percent","Tax 2 Name","Tax 2 Percent","Reorder Level",Description,"Allow Alt Description","Item has Serial Number",Image,HSN';
+    $csvHeaders .= ',"' . implode('","', OPTIONAL_ITEM_CSV_HEADERS) . '"';
     $csvHeaders .= generateStockLocationHeaders($stockLocations);
     $csvHeaders .= generateAttributeHeaders($attributes);
 
@@ -98,7 +102,7 @@ function csvImportHasRequiredItemHeaders(array $csvRows, array $stockLocations, 
     }
 
     $templateHeaderLine = substr(generateImportItemsCsv($stockLocations, $attributeNames), 3);
-    $requiredHeaders = str_getcsv($templateHeaderLine, ',', '"', '\\');
+    $requiredHeaders = array_diff(str_getcsv($templateHeaderLine, ',', '"', '\\'), OPTIONAL_ITEM_CSV_HEADERS);
 
     $presentHeaders = array_keys(reset($csvRows));
 
