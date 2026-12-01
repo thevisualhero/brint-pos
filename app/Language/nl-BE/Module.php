@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Zoek, bewerk, verwijder en voeg cadeaubons toe.',
     'home'                       => '',
     'home_desc'                  => 'Toon home menu modules.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Productsets',
     'item_kits_desc'             => 'Zoek, bewerk, verwijder en voeg productsets toe.',
     'items'                      => 'Producten',

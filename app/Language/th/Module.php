@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'เพิ่ม, อัพเดท, ลบ, และค้นหา บัตรกำนัล',
     'home'                       => 'หน้าหลัก',
     'home_desc'                  => 'แสดงรายการเมนูหลักของโมดูล',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'สินค้าหมู่',
     'item_kits_desc'             => 'เพิ่ม, อัพเดท, ลบ, และค้นหา สินค้าหมู่',
     'items'                      => 'สินค้า',

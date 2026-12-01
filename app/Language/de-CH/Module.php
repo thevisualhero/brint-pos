@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Hinzufügen, Ändern, Löschen und Suchen',
     'home'                       => '',
     'home_desc'                  => '',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Artikel-Sets',
     'item_kits_desc'             => 'Hinzufügen, Ändern, Löschen und Suchen',
     'items'                      => 'Artikel',

@@ -180,8 +180,8 @@ class Customers extends Persons
 
         $data['use_destination_based_tax'] = $this->config['use_destination_based_tax'];
 
-        $data['sat_regimen_fiscal_options'] = $this->satCatalogOptions(SatKeys::REGIMEN_FISCAL);
-        $data['sat_uso_cfdi_options'] = $this->satCatalogOptions(SatKeys::USO_CFDI);
+        $data['sat_regimen_fiscal_options'] = SatKeys::catalogOptions(SatKeys::REGIMEN_FISCAL);
+        $data['sat_uso_cfdi_options'] = SatKeys::catalogOptions(SatKeys::USO_CFDI);
 
         // Retrieve the total amount the customer spent so far together with min, max and average values
         $stats = $this->customer->get_stats($customer_id);
@@ -341,17 +341,6 @@ class Customers extends Persons
                 'id'      => NEW_ENTRY
             ]);
         }
-    }
-
-    private function satCatalogOptions(array $catalog): array
-    {
-        $options = ['' => ''];
-
-        foreach ($catalog as $code => $description) {
-            $options[$code] = $code . ' - ' . $description;
-        }
-
-        return $options;
     }
 
     /**

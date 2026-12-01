@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Dodaj, ažuriraj, obriši ili traži poklon bon',
     'home'                       => 'Početna',
     'home_desc'                  => '',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Normativi',
     'item_kits_desc'             => 'Dodaj, ažuriraj, obriši ili traži normative',
     'items'                      => 'Artikli',

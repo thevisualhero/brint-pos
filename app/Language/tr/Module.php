@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Ekleme, değiştirme, silme ve arama.',
     'home'                       => 'Giriş',
     'home_desc'                  => 'Menü listesi.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Ürün Setleri',
     'item_kits_desc'             => 'Ekleme, değiştirme, silme ve arama.',
     'items'                      => 'Ürünler',

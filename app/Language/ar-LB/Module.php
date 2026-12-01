@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'إضافة، تحديث ، بحث و حذف بطاقات الهدايا.',
     'home'                       => 'الرئيسية',
     'home_desc'                  => 'اظهار الائحة الرئيسية.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'مجموعات الأصناف',
     'item_kits_desc'             => 'إضافة، تحديث ، بحث و حذف مجموعات الأصناف.',
     'items'                      => 'الأصناف',

@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Aggiungi, Aggiorna, Modifica, e Ricerca Carte Regalo.',
     'home'                       => '',
     'home_desc'                  => '',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Kits',
     'item_kits_desc'             => 'Aggiungi, Aggiorna, Modifica, e Ricerca Kits.',
     'items'                      => 'Articoli',

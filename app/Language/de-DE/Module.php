@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Hinzufügen, Ändern, Löschen und Suchen von Gutscheinen.',
     'home'                       => '',
     'home_desc'                  => 'Auflistung der Module des Home-Menüs.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Artikel-Sets',
     'item_kits_desc'             => 'Hinzufügen, Ändern, Löschen und Suchen von Artikel-Sets.',
     'items'                      => 'Artikel',

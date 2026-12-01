@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Agregar, Actualizar y Buscar Tarjetas de Regalo.',
     'home'                       => 'Inicio',
     'home_desc'                  => 'Listar los módulos del menú inicio.',
+    'invoice_requests'           => 'Facturas',
+    'invoice_requests_desc'      => 'Procesar solicitudes de factura de clientes.',
     'item_kits'                  => 'Kits de Artículos',
     'item_kits_desc'             => 'Agregar, Actualizar, Borrar y Buscar Kits de Artículos.',
     'items'                      => 'Artículos',

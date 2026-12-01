@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Add, Update, Delete and Search Gift Cards.',
     'home'                       => 'Home',
     'home_desc'                  => 'List home menu modules.',
+    'invoice_requests'           => 'Invoices',
+    'invoice_requests_desc'      => 'Process invoice requests from customers.',
     'item_kits'                  => 'Item Kits',
     'item_kits_desc'             => 'Add, Update, Delete and Search Item Kits.',
     'items'                      => 'Items',

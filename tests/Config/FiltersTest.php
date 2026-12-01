@@ -55,7 +55,7 @@ class FiltersTest extends CIUnitTestCase
         $defaultProperties = (new ReflectionClass(Filters::class))->getDefaultProperties();
         $before = $defaultProperties['globals']['before'];
 
-        $this->assertSame(['login', 'migrate'], $before['isLoggedIn']['except']);
+        $this->assertSame(['login', 'migrate', 'factura'], $before['isLoggedIn']['except']);
         $this->assertSame(['login', 'migrate'], $before['csrf']['except']);
     }
 

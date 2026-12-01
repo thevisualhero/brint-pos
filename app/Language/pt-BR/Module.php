@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Adicionar,  atualizar, excluir e Pesquisar cartões presente.',
     'home'                       => 'Início',
     'home_desc'                  => 'Listar os módulos do menu inicial.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Conjuntos',
     'item_kits_desc'             => 'Adicionar, atualizar, excluir e pesquisar conjunto de itens.',
     'items'                      => 'Itens',

@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Tambah, ubah, hapus dan cari Gift Card.',
     'home'                       => 'Beranda',
     'home_desc'                  => 'Daftar modul menu Beranda.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Item Paket',
     'item_kits_desc'             => 'Tambah, ubah, hapus, dan cari Item Paket.',
     'items'                      => 'Item Barang',

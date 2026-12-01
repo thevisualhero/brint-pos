@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Thêm, Cập nhật, Xóa và Tìm kiếm Thẻ quà tặng.',
     'home'                       => 'Trang chủ',
     'home_desc'                  => 'Liệt kê các mô đun chính.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Gói hàng hóa',
     'item_kits_desc'             => 'Thêm, Cập nhật, Xóa và Tìm kiếm Gói hàng hóa.',
     'items'                      => 'Hàng hóa',

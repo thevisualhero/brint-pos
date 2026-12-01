@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Əlavə et, Yenilə, Sil və ya Hədiyyə Kartlarını axtar.',
     'home'                       => 'Əsas',
     'home_desc'                  => 'Əsas menyu modullarının siyahısı.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Mal Dəstləri',
     'item_kits_desc'             => 'Əlavə et, Yenilə, Sil və ya Mal Dəstlərini axtar.',
     'items'                      => 'Mallar',

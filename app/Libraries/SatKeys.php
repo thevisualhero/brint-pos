@@ -102,6 +102,20 @@ class SatKeys
         return $invalid;
     }
 
+    /**
+     * Dropdown options for a SAT catalog, led by an empty choice so nothing is preselected.
+     */
+    public static function catalogOptions(array $catalog): array
+    {
+        $options = ['' => ''];
+
+        foreach ($catalog as $code => $description) {
+            $options[$code] = $code . ' - ' . $description;
+        }
+
+        return $options;
+    }
+
     public static function isValidRfc(string $rfc): bool
     {
         return preg_match('/^[A-ZÑ&]{3,4}\d{6}[A-Z\d]{3}$/u', $rfc) === 1 && $rfc !== self::GENERIC_RFC;
