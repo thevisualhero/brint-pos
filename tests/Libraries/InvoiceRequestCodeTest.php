@@ -51,6 +51,23 @@ class InvoiceRequestCodeTest extends CIUnitTestCase
         $this->assertTrue(InvoiceRequestCode::matches(55, '  ' . strtolower($code) . ' '));
     }
 
+    public function testRequestUrl_IncludesFolioAndVerificationCode(): void
+    {
+        $url = InvoiceRequestCode::requestUrl(77);
+
+        $this->assertStringStartsWith(base_url('factura') . '?', $url);
+        $this->assertStringContainsString('folio=77', $url);
+        $this->assertStringContainsString('codigo=' . InvoiceRequestCode::forSale(77), $url);
+    }
+
+    public function testQrCodeDataUri_ReturnsInlineSvg(): void
+    {
+        $dataUri = InvoiceRequestCode::qrCodeDataUri(77);
+
+        $this->assertStringStartsWith('data:image/svg+xml;base64,', $dataUri);
+        $this->assertStringContainsString('<svg', base64_decode(substr($dataUri, strlen('data:image/svg+xml;base64,')), true));
+    }
+
     public function testMatches_RejectsCodeFromAnotherSale(): void
     {
         $this->assertFalse(InvoiceRequestCode::matches(55, InvoiceRequestCode::forSale(56)));

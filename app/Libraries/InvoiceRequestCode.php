@@ -2,6 +2,10 @@
 
 namespace App\Libraries;
 
+use chillerlan\QRCode\Common\EccLevel;
+use chillerlan\QRCode\Output\QROutputInterface;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Config\Encryption;
 use RuntimeException;
 
@@ -27,5 +31,26 @@ class InvoiceRequestCode
     public static function matches(int $saleId, string $code): bool
     {
         return hash_equals(self::forSale($saleId), strtoupper(trim($code)));
+    }
+
+    public static function requestUrl(int $saleId): string
+    {
+        return base_url('factura') . '?' . http_build_query(['folio' => $saleId, 'codigo' => self::forSale($saleId)]);
+    }
+
+    /**
+     * QR code pointing at the prefilled request form, as an SVG data URI that prints on thermal receipts
+     * without loading any external resource.
+     */
+    public static function qrCodeDataUri(int $saleId): string
+    {
+        $options = new QROptions([
+            'outputType'   => QROutputInterface::MARKUP_SVG,
+            'outputBase64' => true,
+            'eccLevel'     => EccLevel::L,
+            'addQuietzone' => true,
+        ]);
+
+        return (new QRCode($options))->render(self::requestUrl($saleId));
     }
 }
