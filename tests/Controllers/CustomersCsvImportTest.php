@@ -7,6 +7,7 @@ use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use App\Models\Customer;
 use App\Models\Employee;
+use Config\OSPOS;
 use Tests\Support\DatabaseBootstrapTrait;
 
 class CustomersCsvImportTest extends CIUnitTestCase
@@ -288,5 +289,85 @@ class CustomersCsvImportTest extends CIUnitTestCase
         $this->assertEquals('', $importedCustomer['email'], 'Email should be empty string');
 
         unlink($tempFile);
+    }
+
+    private function postCustomer(string $email, array $fiscalData): array
+    {
+        $this->loginAsEmployee();
+
+        $settings = config(OSPOS::class)->settings;
+        $response = $this->post('/customers/save', array_merge([
+            'first_name'   => 'Fiscal',
+            'last_name'    => 'Customer',
+            'email'        => $email,
+            'gender'       => '',
+            'phone_number' => '',
+            'address_1'    => '',
+            'address_2'    => '',
+            'city'         => '',
+            'state'        => '',
+            'zip'          => '',
+            'country'      => '',
+            'comments'     => '',
+            'date'         => date($settings['dateformat'] . ' ' . $settings['timeformat']),
+            'employee_id'  => 1,
+        ], $fiscalData));
+
+        $response->assertOK();
+
+        return json_decode($response->getJSON(), true);
+    }
+
+    private function validFiscalData(): array
+    {
+        return [
+            'tax_id'             => 'gome800101ab1',
+            'sat_razon_social'   => 'Ana Gómez Ruiz',
+            'sat_regimen_fiscal' => '612',
+            'sat_codigo_postal'  => '77500',
+            'sat_uso_cfdi'       => 'g03',
+        ];
+    }
+
+    public function testPostSave_AcceptsCustomerWithoutFiscalData(): void
+    {
+        $result = $this->postCustomer('no.fiscal@example.com', ['tax_id' => 'GSTIN-123']);
+
+        $this->assertTrue($result['success']);
+        $this->assertSame('GSTIN-123', $this->findCustomerByEmail('no.fiscal@example.com')['tax_id']);
+    }
+
+    public function testPostSave_RejectsIncompleteFiscalData(): void
+    {
+        $fiscalData = $this->validFiscalData();
+        unset($fiscalData['sat_uso_cfdi']);
+
+        $result = $this->postCustomer('incomplete.fiscal@example.com', $fiscalData);
+
+        $this->assertFalse($result['success']);
+        $this->assertSame(lang('Customers.sat_uso_cfdi_invalid'), $result['message']);
+        $this->assertNull($this->findCustomerByEmail('incomplete.fiscal@example.com'));
+    }
+
+    public function testPostSave_RejectsGenericPublicRfc(): void
+    {
+        $result = $this->postCustomer('generic.rfc@example.com', ['tax_id' => 'XAXX010101000'] + $this->validFiscalData());
+
+        $this->assertFalse($result['success']);
+        $this->assertSame(lang('Customers.sat_rfc_invalid'), $result['message']);
+    }
+
+    public function testPostSave_AcceptsCompleteFiscalDataAndNormalizesIt(): void
+    {
+        $result = $this->postCustomer('complete.fiscal@example.com', $this->validFiscalData());
+
+        $this->assertTrue($result['success']);
+
+        $customer = $this->findCustomerByEmail('complete.fiscal@example.com');
+        $this->assertSame('GOME800101AB1', $customer['tax_id']);
+        $this->assertSame('ANA GÓMEZ RUIZ', $customer['sat_razon_social']);
+        $this->assertSame('612', $customer['sat_regimen_fiscal']);
+        $this->assertSame('77500', $customer['sat_codigo_postal']);
+        $this->assertSame('G03', $customer['sat_uso_cfdi']);
     }
 }

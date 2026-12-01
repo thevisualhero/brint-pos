@@ -119,6 +119,56 @@
                     </div>
                 </div>
 
+                <div class="form-group form-group-sm">
+                    <?= form_label(lang('Customers.sat_razon_social'), 'sat_razon_social', ['class' => 'control-label col-xs-3']) ?>
+                    <div class="col-xs-8">
+                        <?= form_input([
+                            'name'      => 'sat_razon_social',
+                            'id'        => 'sat_razon_social',
+                            'class'     => 'form-control input-sm',
+                            'maxlength' => 255,
+                            'value'     => $person_info->sat_razon_social ?? ''
+                        ]) ?>
+                    </div>
+                </div>
+
+                <div class="form-group form-group-sm">
+                    <?= form_label(lang('Customers.sat_regimen_fiscal'), 'sat_regimen_fiscal', ['class' => 'control-label col-xs-3']) ?>
+                    <div class="col-xs-8">
+                        <?= form_dropdown(
+                            'sat_regimen_fiscal',
+                            $sat_regimen_fiscal_options,
+                            $person_info->sat_regimen_fiscal ?? '',
+                            ['id' => 'sat_regimen_fiscal', 'class' => 'form-control input-sm']
+                        ) ?>
+                    </div>
+                </div>
+
+                <div class="form-group form-group-sm">
+                    <?= form_label(lang('Customers.sat_codigo_postal'), 'sat_codigo_postal', ['class' => 'control-label col-xs-3']) ?>
+                    <div class="col-xs-4">
+                        <?= form_input([
+                            'name'      => 'sat_codigo_postal',
+                            'id'        => 'sat_codigo_postal',
+                            'class'     => 'form-control input-sm',
+                            'maxlength' => 5,
+                            'value'     => $person_info->sat_codigo_postal ?? ''
+                        ]) ?>
+                    </div>
+                </div>
+
+                <div class="form-group form-group-sm">
+                    <?= form_label(lang('Customers.sat_uso_cfdi'), 'sat_uso_cfdi', ['class' => 'control-label col-xs-3']) ?>
+                    <div class="col-xs-8">
+                        <?= form_dropdown(
+                            'sat_uso_cfdi',
+                            $sat_uso_cfdi_options,
+                            $person_info->sat_uso_cfdi ?? '',
+                            ['id' => 'sat_uso_cfdi', 'class' => 'form-control input-sm']
+                        ) ?>
+                    </div>
+                </div>
+
                 <?php if ($config['customer_reward_enable']): ?>
                     <div class="form-group form-group-sm">
                         <?= form_label(lang('Customers.rewards_package'), 'rewards', ['class' => 'control-label col-xs-3']) ?>
