@@ -39,7 +39,7 @@ final class BrintSetupSeederTest extends CIUnitTestCase
         return array_column($rows, 'location_name', 'location_id');
     }
 
-    public function testRunAppliesMexicanStoreConfig(): void
+    public function testRun_AppliesMexicanStoreConfig(): void
     {
         $this->seed(BrintSetupSeeder::class);
 
@@ -48,7 +48,7 @@ final class BrintSetupSeederTest extends CIUnitTestCase
         }
     }
 
-    public function testRunRenamesPlaceholderLocationAndAddsDeli(): void
+    public function testRun_RenamesPlaceholderLocationAndAddsDeli(): void
     {
         $this->seed(BrintSetupSeeder::class);
 
@@ -61,7 +61,7 @@ final class BrintSetupSeederTest extends CIUnitTestCase
         $this->dontSeeInDatabase('permissions', ['permission_id' => 'sales_stock']);
     }
 
-    public function testRunAcceptsRepeatedRunsWithoutDuplicatingLocations(): void
+    public function testRun_AcceptsRepeatedRunsWithoutDuplicatingLocations(): void
     {
         $this->seed(BrintSetupSeeder::class);
         $this->seed(BrintSetupSeeder::class);
