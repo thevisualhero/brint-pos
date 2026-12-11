@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'הוספה, עדכון, מחיקה וחיפוש של כרטיסי מתנה.',
     'home'                       => 'בית',
     'home_desc'                  => 'רשימת תפריטי מודל הבית.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'ערכות פריט',
     'item_kits_desc'             => 'הוספה, עדכון, מחיקה וחיפוש בערכת פריטים.',
     'items'                      => 'פריטים',

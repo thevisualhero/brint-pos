@@ -147,6 +147,8 @@
         <?= nl2br(esc($config['return_policy'])) ?>
     </div>
 
+    <?= view('invoice_requests/receipt_hint', ['sale_id' => $sale_id]) ?>
+
     <div id="barcode">
         <?= $barcode ?><br>
         <?= $sale_id ?>

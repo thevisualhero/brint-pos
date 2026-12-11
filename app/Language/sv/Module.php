@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Lägg till, uppdatera, ta bort och sök efter presentkort.',
     'home'                       => 'Hem',
     'home_desc'                  => 'Lista moduler för hem-menyn.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Artikelpaket',
     'item_kits_desc'             => 'Lägg till, uppdatera, radera och söka artikelpaket.',
     'items'                      => 'Artiklar',

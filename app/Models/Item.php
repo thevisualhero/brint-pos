@@ -65,7 +65,10 @@ class Item extends Model
         'qty_per_pack',
         'pack_name',
         'low_sell_item_id',
-        'hsn_code'
+        'hsn_code',
+        'sat_clave_prod_serv',
+        'sat_clave_unidad',
+        'sat_objeto_imp'
     ];
 
     /**

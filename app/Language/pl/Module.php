@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => '',
     'home'                       => '',
     'home_desc'                  => '',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => '',
     'item_kits_desc'             => '',
     'items'                      => '',

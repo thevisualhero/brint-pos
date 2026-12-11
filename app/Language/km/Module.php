@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => "បន្ថែម, កែប្រែ, លុប, រឺស្វែងរក\u{200b} កាតអំណោយ។",
     'home'                       => 'ដើម',
     'home_desc'                  => 'បញ្ជីទីតាំងដើម។',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'ទំនិញលក់ជាកញ្ជប់',
     'item_kits_desc'             => "បន្ថែម, កែប្រែ, លុប, រឺស្វែងរក\u{200b} ទំនិញជាកញ្ចប់។",
     'items'                      => 'ទំនិញ',

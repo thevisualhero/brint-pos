@@ -10,6 +10,12 @@ $routes->get('login', 'Login::index');
 $routes->post('login', 'Login::index');
 $routes->post('migrate', 'Login::migrate');
 
+$routes->get('factura', 'InvoiceRequest::getIndex');
+$routes->post('factura', 'InvoiceRequest::postIndex');
+$routes->get('invoice_requests', 'InvoiceRequests::getIndex');
+$routes->post('invoice_requests/markInvoiced/(:num)', 'InvoiceRequests::postMarkInvoiced/$1');
+$routes->post('invoice_requests/reject/(:num)', 'InvoiceRequests::postReject/$1');
+
 $routes->add('no_access/index/(:segment)', 'No_access::getIndex/$1');
 $routes->add('no_access/index/(:segment)/(:segment)', 'No_access::getIndex/$1/$2');
 

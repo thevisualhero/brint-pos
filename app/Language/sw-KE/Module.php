@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Ongeza, Sasisha, Futa na Tafuta Kadi za Zawadi.',
     'home'                       => 'Mwanzo',
     'home_desc'                  => 'Orodhesha moduli za menyu ya mwanzo.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Vifurushi vya Bidhaa',
     'item_kits_desc'             => 'Ongeza, Sasisha, Futa na Tafuta Vifurushi vya Bidhaa.',
     'items'                      => 'Bidhaa',

@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Dodavanje, ažuriranje, brisanje i pretraživanje poklon kartica.',
     'home'                       => 'Početna',
     'home_desc'                  => 'Lista modula početnog menija.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Kompleti artikala',
     'item_kits_desc'             => 'Dodavanje, ažuriranje, brisanje i pretraživanje kompleta artikala.',
     'items'                      => 'Artikli',

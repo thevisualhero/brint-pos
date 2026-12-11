@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Slouží k tvorbě, úpravě, mazání a hledání dárkových poukázek.',
     'home'                       => 'Zpět',
     'home_desc'                  => 'Zpět na seznam všech modulů.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Sady',
     'item_kits_desc'             => 'Slouží k tvorbě, úpravě, mazání a hledání sad ze skladových položek.',
     'items'                      => 'Sklad',

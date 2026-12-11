@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => '添加，更新，刪除，搜索禮金券.',
     'home'                       => '首頁',
     'home_desc'                  => '列出主菜單模塊.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => '產品套件',
     'item_kits_desc'             => '添加，更新，刪除，搜索產品套件.',
     'items'                      => '產品',

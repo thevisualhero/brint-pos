@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\Mailchimp_lib;
+use App\Libraries\SatKeys;
 
 use App\Models\Customer;
 use App\Models\Customer_rewards;
@@ -179,6 +180,9 @@ class Customers extends Persons
 
         $data['use_destination_based_tax'] = $this->config['use_destination_based_tax'];
 
+        $data['sat_regimen_fiscal_options'] = SatKeys::catalogOptions(SatKeys::REGIMEN_FISCAL);
+        $data['sat_uso_cfdi_options'] = SatKeys::catalogOptions(SatKeys::USO_CFDI);
+
         // Retrieve the total amount the customer spent so far together with min, max and average values
         $stats = $this->customer->get_stats($customer_id);
         if (!empty($stats)) {
@@ -263,12 +267,37 @@ class Customers extends Persons
             'comments'     => $this->request->getPost('comments')
         ];
 
+        $taxId = trim((string) $this->request->getPost('tax_id'));
+        $fiscalData = [
+            'sat_razon_social'   => mb_strtoupper(trim((string) $this->request->getPost('sat_razon_social'))),
+            'sat_regimen_fiscal' => trim((string) $this->request->getPost('sat_regimen_fiscal')),
+            'sat_codigo_postal'  => trim((string) $this->request->getPost('sat_codigo_postal')),
+            'sat_uso_cfdi'       => strtoupper(trim((string) $this->request->getPost('sat_uso_cfdi'))),
+        ];
+
+        if (implode('', $fiscalData) !== '') {
+            $taxId = mb_strtoupper($taxId);
+        }
+
+        $invalidFiscalFields = SatKeys::invalidCustomerFields($taxId, ...array_values($fiscalData));
+        if ($invalidFiscalFields !== []) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => lang('Customers.' . $invalidFiscalFields[0] . '_invalid'),
+                'id'      => $customer_id,
+            ]);
+        }
+
         $date_formatter = date_create_from_format($this->config['dateformat'] . ' ' . $this->config['timeformat'], $this->request->getPost('date'));
 
         $customer_data = [
             'consent'           => $this->request->getPost('consent') != null,
             'account_number'    => $this->request->getPost('account_number') == '' ? null : $this->request->getPost('account_number'),
-            'tax_id'            => $this->request->getPost('tax_id'),
+            'tax_id'            => $taxId,
+            'sat_razon_social'   => $fiscalData['sat_razon_social'] ?: null,
+            'sat_regimen_fiscal' => $fiscalData['sat_regimen_fiscal'] ?: null,
+            'sat_codigo_postal'  => $fiscalData['sat_codigo_postal'] ?: null,
+            'sat_uso_cfdi'       => $fiscalData['sat_uso_cfdi'] ?: null,
             'company_name'      => $this->request->getPost('company_name') == '' ? null : $this->request->getPost('company_name'),
             'discount'          => $this->request->getPost('discount') == '' ? 0.00 : parse_decimals($this->request->getPost('discount')),
             'discount_type'     => $this->request->getPost('discount_type') == null ? PERCENT : $this->request->getPost('discount_type', FILTER_SANITIZE_NUMBER_INT),

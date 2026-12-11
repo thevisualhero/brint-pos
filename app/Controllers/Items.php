@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Libraries\Barcode_lib;
 use App\Libraries\Item_lib;
+use App\Libraries\SatKeys;
 use App\Models\Attribute;
 use App\Models\Inventory;
 use App\Models\Item;
@@ -483,6 +484,11 @@ class Items extends Secure_Controller
             ? $item_info->hsn_code
             : '';
 
+        $data['sat_clave_prod_serv'] = $item_info->sat_clave_prod_serv ?? '';
+        $data['sat_clave_unidad'] = $item_info->sat_clave_unidad ?? '';
+        $data['sat_objeto_imp'] = $item_info->sat_objeto_imp ?? SatKeys::DEFAULT_OBJETO_IMP;
+        $data['sat_objeto_imp_options'] = array_combine(SatKeys::OBJETO_IMP_VALUES, SatKeys::OBJETO_IMP_VALUES);
+
         if ($use_destination_based_tax) {
             $data['use_destination_based_tax'] = true;
             $tax_categories = [];
@@ -827,7 +833,33 @@ class Items extends Secure_Controller
             }
         }
 
+        $itemType = (int) ($this->request->getPost('item_type') ?? ITEM);
+        $invalidSatFields = SatKeys::invalidFields(
+            $this->satPostValue('sat_clave_prod_serv'),
+            $this->satPostValue('sat_clave_unidad'),
+            $this->satPostValue('sat_objeto_imp'),
+            $this->requiresSatKeys() && $itemType !== ITEM_TEMP
+        );
+
+        if ($invalidSatFields !== []) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => lang('Items.' . $invalidSatFields[0] . '_invalid'),
+                'id'      => $itemId,
+            ]);
+        }
+
         return null;
+    }
+
+    private function satPostValue(string $field): string
+    {
+        return strtoupper(trim((string) $this->request->getPost($field)));
+    }
+
+    private function requiresSatKeys(): bool
+    {
+        return (int) ($this->config['require_sat_keys'] ?? 0) === 1;
     }
 
     private function validateBulkUpdateFields(): ?ResponseInterface
@@ -907,7 +939,10 @@ class Items extends Secure_Controller
             'pack_name'             => $this->request->getPost('pack_name') == null ? $defaultPackName : $this->request->getPost('pack_name'),
             'low_sell_item_id'      => $this->request->getPost('low_sell_item_id') === null ? $itemId : intval($this->request->getPost('low_sell_item_id')),
             'deleted'               => $this->request->getPost('is_deleted') != null,
-            'hsn_code'              => $this->request->getPost('hsn_code') === null ? '' : $this->request->getPost('hsn_code')
+            'hsn_code'              => $this->request->getPost('hsn_code') === null ? '' : $this->request->getPost('hsn_code'),
+            'sat_clave_prod_serv'   => $this->satPostValue('sat_clave_prod_serv') ?: null,
+            'sat_clave_unidad'      => $this->satPostValue('sat_clave_unidad') ?: null,
+            'sat_objeto_imp'        => $this->satPostValue('sat_objeto_imp') ?: null,
         ];
 
         if ($itemData['item_type'] == ITEM_TEMP) {
@@ -1279,7 +1314,10 @@ class Items extends Secure_Controller
                             'reorder_level' => $row['Reorder Level'],
                             'deleted'       => false,
                             'hsn_code'      => $row['HSN'],
-                            'pic_filename'  => $row['Image']
+                            'pic_filename'  => $row['Image'],
+                            'sat_clave_prod_serv' => strtoupper(trim($row['SAT ClaveProdServ'] ?? '')),
+                            'sat_clave_unidad'    => strtoupper(trim($row['SAT ClaveUnidad'] ?? '')),
+                            'sat_objeto_imp'      => strtoupper(trim($row['SAT ObjetoImp'] ?? '')),
                         ];
 
                         if (!empty($row['Supplier ID'])) {
@@ -1471,6 +1509,17 @@ class Items extends Secure_Controller
                 log_message('error', "invalid item_number: '{$itemData['item_number']}' contains disallowed characters");
                 return true;
             }
+        }
+
+        $invalidSatFields = SatKeys::invalidFields(
+            $itemData['sat_clave_prod_serv'],
+            $itemData['sat_clave_unidad'],
+            $itemData['sat_objeto_imp'],
+            $this->requiresSatKeys() && !$isUpdate
+        );
+        if ($invalidSatFields !== []) {
+            log_message('error', 'CSV import: invalid SAT field(s): ' . implode(', ', $invalidSatFields));
+            return true;
         }
 
         // Check stock locations

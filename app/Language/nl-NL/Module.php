@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Cadeaubonnen toevoegen, bijwerken, verwijderen en zoeken.',
     'home'                       => '',
     'home_desc'                  => 'Home menu modules weergeven.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Artikelsets',
     'item_kits_desc'             => 'Artikelsets toevoegen, bijwerken, verwijderen en zoeken.',
     'items'                      => 'Artikelen',

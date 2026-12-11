@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Ajándékutalványok hozzáadása, módosítása, törlése és keresése',
     'home'                       => 'Kezdőlap',
     'home_desc'                  => '',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Termék csomagok',
     'item_kits_desc'             => 'Termék csomagok hozzáadása, módosítása, törlése és keresése',
     'items'                      => 'Termékek',

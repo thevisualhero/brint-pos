@@ -22,6 +22,8 @@ return [
     'giftcards_desc'             => 'Ajouter, Éditer, Supprimer, et Chercher des cartes cadeau.',
     'home'                       => 'Accueil',
     'home_desc'                  => 'Liste des modules de menu d\'accueil.',
+    'invoice_requests'           => '',
+    'invoice_requests_desc'      => '',
     'item_kits'                  => 'Articles vendus en Kits',
     'item_kits_desc'             => 'Ajouter, Éditer, Supprimer, et Chercher des articles vendus en kits.',
     'items'                      => 'Articles vendus',

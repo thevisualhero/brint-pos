@@ -39,6 +39,8 @@ $request = Services::request();
         <!-- endinject -->
     <?php endif; ?>
 
+    <link rel="stylesheet" href="<?= base_url('css/brint.css') ?>">
+
     <?= view('partial/header_js') ?>
     <?= view('partial/lang_lines') ?>
 
@@ -81,7 +83,7 @@ $request = Services::request();
                         <span class="icon-bar"></span>
                     </button>
 
-                    <a class="navbar-brand hidden-sm" href="<?= site_url() ?>">OSPOS</a>
+                    <a class="navbar-brand hidden-sm" href="<?= site_url() ?>"><img src="<?= base_url('images/brint/logo-white.png') ?>" alt="BRINT"></a>
                 </div>
 
                 <div class="navbar-collapse collapse">

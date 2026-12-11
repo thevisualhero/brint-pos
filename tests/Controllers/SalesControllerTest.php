@@ -6,6 +6,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use CodeIgniter\Config\Services;
+use App\Libraries\InvoiceRequestCode;
 use App\Models\Employee;
 use Config\Database;
 use Tests\Support\DatabaseBootstrapTrait;
@@ -721,5 +722,18 @@ class SalesControllerTest extends CIUnitTestCase
         $cart = Services::session()->get('sales_cart');
         $this->assertNotEmpty($cart);
         $this->assertNotSame($itemId, array_values($cart)[0]['item_id']);
+    }
+
+    public function testGetReceipt_IncludesInvoiceRequestQrCode(): void
+    {
+        $saleId = $this->createSale(1);
+        $this->loginAs(1);
+
+        $response = $this->get('/sales/receipt/' . $saleId);
+
+        $response->assertOK();
+        $response->assertSee('id="invoice_request_hint"');
+        $response->assertSee('data:image/svg+xml;base64,');
+        $response->assertSee(InvoiceRequestCode::forSale($saleId));
     }
 }
